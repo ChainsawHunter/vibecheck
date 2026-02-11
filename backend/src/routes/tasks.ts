@@ -12,9 +12,12 @@ router.get("/", async (_req, res) => {
   try {
     const tasks = await getAllTasks();
     res.json(tasks);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Failed to fetch tasks" });
+  } catch (err: any) {
+    console.error("GET /api/tasks error:", err);
+    const message = process.env.NODE_ENV !== "production" && err?.message
+      ? err.message
+      : "Failed to fetch tasks";
+    res.status(500).json({ error: message });
   }
 });
 
